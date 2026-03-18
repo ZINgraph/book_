@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>booK_</title>
+
+  <style>
+    body {
+      background: white;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .topbar {
+      width: 85%;
+      max-width: 400px;
+      margin: 20px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .titulo {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .sound {
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .marco {
+      width: 85%;
+      max-width: 400px;
+      margin: 0 auto;
+      border: 1px solid black;
+    }
+
+    .visor img {
+      width: 100%;
+      display: block;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    .fade {
+      opacity: 0;
+    }
+
+    .controles {
+      display: flex;
+      border-top: 1px solid black;
+    }
+
+    .controles button {
+      flex: 1;
+      border: none;
+      border-right: 1px solid black;
+      background: white;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .controles button:last-child {
+      border-right: none;
+    }
+
+    .info {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12px;
+    }
+
+    .info a {
+      text-decoration: none;
+      color: black;
+      display: block;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <h1 class="titulo">booK_</h1>
+    <div class="sound" id="sound">sound on ♪</div>
+  </div>
+
+  <div class="marco">
+    <div class="visor">
+      <img id="imagen" src="img1.png" alt="">
+    </div>
+
+    <div class="controles">
+      <button id="anterior">anterior</button>
+      <button id="home">home</button>
+      <button id="siguiente">siguiente</button>
+    </div>
+  </div>
+
+  <div class="info">
+    <p>ZIN</p>
+    <a href="#" id="contacto">CONTACTO</a>
+  </div>
+
+  <audio id="audio" src="audio.mp3" loop></audio>
+
+  <script>
+    const imagenes = [
+      "img1.png",
+      "img2.png",
+      "img3.png",
+      "img4.png"
+    ];
+
+    let indice = 0;
+
+    const img = document.getElementById("imagen");
+
+    const btnAnterior = document.getElementById("anterior");
+    const btnSiguiente = document.getElementById("siguiente");
+    const btnHome = document.getElementById("home");
+
+    function mostrarImagen(nuevoIndice) {
+      img.classList.add("fade");
+
+      setTimeout(function () {
+        indice = nuevoIndice;
+        img.src = imagenes[indice];
+        img.classList.remove("fade");
+      }, 200);
+    }
+
+    btnSiguiente.addEventListener("click", function () {
+      let nuevo = indice + 1;
+      if (nuevo >= imagenes.length) nuevo = 0;
+      mostrarImagen(nuevo);
+    });
+
+    btnAnterior.addEventListener("click", function () {
+      let nuevo = indice - 1;
+      if (nuevo < 0) nuevo = imagenes.length - 1;
+      mostrarImagen(nuevo);
+    });
+
+    btnHome.addEventListener("click", function () {
+      indice = 0;
+      mostrarImagen(indice);
+    });
+
+    const contacto = document.getElementById("contacto");
+
+    contacto.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      contacto.textContent = "cicloscinph@gmail.com";
+
+      setTimeout(function () {
+        contacto.textContent = "CONTACTO";
+      }, 3000);
+    });
+
+    const boton = document.getElementById("sound");
+    const audio = document.getElementById("audio");
+
+    let sonando = false;
+
+    boton.addEventListener("click", function () {
+      if (!sonando) {
+        audio.play();
+        boton.textContent = "sound ♪ II";
+        sonando = true;
+      } else {
+        audio.pause();
+        boton.textContent = "sound on ♪";
+        sonando = false;
+      }
+    });
+
+    window.onload = function () {
+      img.src = imagenes[0];
+    };
+  </script>
+
+</body>
+</html>
